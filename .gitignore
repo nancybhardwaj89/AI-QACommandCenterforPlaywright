@@ -1,0 +1,31 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# AI QA Command Center
+.env
+.env.local
+/allure-results/
+/allure-report/
+/command-center/data/
+/command-center/.runs/
+/command-center/**/node_modules/
+/command-center/frontend/dist/
+/command-center/backend/dist/
+
+# Auth / secrets (never commit — see AGENTS.md)
+.env.*
+!.env.example
+storage-state*.json
+**/.auth/
+
+# Logs & OS / editor junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

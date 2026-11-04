@@ -1,0 +1,27 @@
+{
+  "$comment": "Environments exposed by the Command Center. The existing framework had no environment layer, so this file introduces one WITHOUT replacing anything. Each entry maps to CC_* variables consumed by the guarded fallbacks in playwright.config.ts. Credentials here are SauceDemo's public demo credentials, already present in playwright.config.ts metadata. Real secrets belong in .env (see .env.example).",
+  "default": "QA",
+  "environments": [
+    {
+      "id": "QA",
+      "name": "QA",
+      "baseURL": "https://www.saucedemo.com/",
+      "description": "Primary QA target - matches the framework default baseURL.",
+      "env": {}
+    },
+    {
+      "id": "UAT",
+      "name": "UAT",
+      "baseURL": "https://www.saucedemo.com/",
+      "description": "UAT target. Points at the same public demo app until a real UAT host exists.",
+      "env": {}
+    },
+    {
+      "id": "Staging",
+      "name": "Staging",
+      "baseURL": "https://www.saucedemo.com/",
+      "description": "Staging target. Points at the same public demo app until a real staging host exists.",
+      "env": {}
+    }
+  ]
+}

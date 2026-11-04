@@ -1,0 +1,41 @@
+{
+  "$comment": "Suite definitions. 'grep' is the Playwright tag filter; 'npmScript' is the EXISTING root package.json script the Command Center invokes. Test counts are never stored here - they are discovered live via `npx playwright test --list --reporter=json`.",
+  "suites": [
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "grep": "@smoke",
+      "npmScript": "test:smoke",
+      "description": "Fastest critical-path checks across login, products and checkout."
+    },
+    {
+      "id": "sanity",
+      "name": "Sanity",
+      "grep": "@sanity",
+      "npmScript": "test:sanity",
+      "description": "Happy-path coverage of every application area."
+    },
+    {
+      "id": "regression",
+      "name": "Regression",
+      "grep": "@regression",
+      "npmScript": "test:regression",
+      "description": "Every maintained test in the framework."
+    },
+    {
+      "id": "all",
+      "name": "All Tests",
+      "grep": null,
+      "npmScript": "test",
+      "description": "The entire test directory, including untagged scaffolding."
+    },
+    {
+      "id": "custom",
+      "name": "Custom",
+      "grep": null,
+      "npmScript": "test",
+      "custom": true,
+      "description": "Ad-hoc run driven by a grep expression or an explicit test selection."
+    }
+  ]
+}

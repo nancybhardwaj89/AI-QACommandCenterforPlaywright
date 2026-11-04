@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+/*
+ * Dark mode is driven by a class on <html> rather than the media query alone,
+ * so the in-app toggle can override the OS preference.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: #ffffff;
+  --color-canvas: #f6f7f9;
+  --color-line: #e3e6ea;
+  --color-ink: #16191d;
+  --color-muted: #656d76;
+
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6ff;
+  --color-brand-500: #3b6fd4;
+  --color-brand-600: #2f59ab;
+  --color-brand-700: #264884;
+
+  --color-pass: #1a7f4b;
+  --color-pass-soft: #e6f4ec;
+  --color-fail: #c0392f;
+  --color-fail-soft: #fbeae8;
+  --color-warn: #a9650b;
+  --color-warn-soft: #fdf3e3;
+  --color-skip: #6b7280;
+  --color-skip-soft: #f1f2f4;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark body {
+  background: #0f1115;
+  color: #e6e8eb;
+}
+
+/* Tabular figures keep KPI columns from jittering as numbers update. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* Minimal, purposeful motion only. */
+@keyframes cc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.cc-pulse {
+  animation: cc-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-pulse { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c8ccd2; border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
+html.dark ::-webkit-scrollbar-thumb { background: #3a4049; background-clip: content-box; }
