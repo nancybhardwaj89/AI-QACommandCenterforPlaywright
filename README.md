@@ -35,7 +35,6 @@ Command Center = execution control + test intelligence + AI insights
 - [Project structure](#project-structure)
 - [API reference](#api-reference)
 - [Troubleshooting](#troubleshooting)
-- [Screenshots](#screenshots)
 - [Future roadmap](#future-roadmap)
 
 ---
@@ -406,6 +405,8 @@ cp .env.example .env
 npm run cc
 ```
 
+Once it is running, open:
+
 | Service | URL |
 | --- | --- |
 | Dashboard | http://localhost:5173 |
@@ -520,7 +521,7 @@ Groq's catalogue changes as models are added and retired — the current list is
 at <https://console.groq.com/docs/models>. If a model id is rejected, Groq's own
 error text is surfaced verbatim on the panel that requested the analysis.
 
-Two Groq-specific behaviours are handled:
+Three Groq-specific behaviours are handled:
 
 - **JSON mode is not universal.** Not every model behind Groq's
   OpenAI-compatible endpoint accepts `response_format: json_object`. If one
@@ -765,18 +766,6 @@ elsewhere, confirm Node 22+.
 **A run is stuck as "running"**
 Press **Stop execution** on the run page. On Windows this kills the whole
 process tree, since npm runs Playwright as a grandchild.
-
----
-<!--
-Optional extra captures, if you add them:
-![Execution result](docs/screenshots/run-result.png)
-![Allure handoff](docs/screenshots/allure.png)
-![Dark mode](docs/screenshots/dark-mode.png)
--->
-
-> Trends and flaky detection need run history. To capture them before you have
-> real history, use **Settings → Load demo data** — those screens will show the
-> **Demo Data** badge.
 
 ---
 
