@@ -20,6 +20,7 @@ Command Center = execution control + test intelligence + AI insights
 
 - [Project overview](#project-overview)
 - [Features](#features)
+- [Why not just Jenkins?](#why-not-just-jenkins)
 - [Architecture](#architecture)
 - [Tech stack](#tech-stack)
 - [Existing framework integration](#existing-framework-integration)
@@ -83,7 +84,8 @@ The Command Center gives the framework a memory and a control surface:
 - Environment selector (QA / UAT / Staging) applied through the Playwright config
 - Browser selector populated from the **Playwright projects actually declared**
   in `playwright.config.ts`
-- Execution options: video, screenshots, trace, retries, parallel workers, headed
+- Execution options: video, screenshots, trace, retry failed tests (adds
+  `--retries=2`), parallel workers, headed
 - The exact command is shown before you run it — no hidden behaviour
 - Run a single test on its own from the test catalogue
 - Rerun **only** the failed tests from any past run
@@ -126,6 +128,29 @@ The Command Center gives the framework a memory and a control surface:
 - Responsive from phone width upward
 - Explicit loading, empty and error states on every page
 - Every number traceable to a stored record
+
+---
+
+## Why not just Jenkins?
+
+The repository already has a `Jenkinsfile`. The Command Center does not replace
+it — the two answer different questions.
+
+| | Jenkins | Command Center |
+| --- | --- | --- |
+| Built around | The **build** — did the pipeline pass? | The **test** — which test failed, is it new, is it flaky, is it the same cause as the others? |
+| Best for | Scheduled runs, merge gates, deployments | Investigation and day-to-day QA execution |
+| Ad-hoc runs | Edit or parameterise a job, wait in the queue | Pick suite, environment, browser and options in a browser; run one test or only the failed ones |
+| Live view | Console log | Per-test stream with errors inline |
+| History | Per-build results; trends via plugins | Every run and test result stored and queryable — new vs. recurring, grouping by error signature, flaky candidates with evidence |
+| Failure analysis | Manual | Rule-based categorisation, plus optional grounded AI analysis |
+
+Jenkins keeps scheduling and gating. The Command Center is where QA works out
+what the failures mean.
+
+> **Current limitation:** runs executed by Jenkins are not yet ingested into the
+> Command Center's history — only runs started from the Command Center are.
+> CI ingestion is the first item on the [roadmap](#future-roadmap).
 
 ---
 
@@ -630,7 +655,7 @@ Demo results are never presented as real executions.
 ## Project structure
 
 ```
-SauceDemoPWFrameworkJun26/
+AI-QACommandCenterforPlaywright/
 │
 ├── tests/                          # EXISTING — tags added, behaviour unchanged
 ├── pages/                          # EXISTING — untouched
@@ -638,7 +663,7 @@ SauceDemoPWFrameworkJun26/
 ├── utils/                          # EXISTING — untouched
 ├── playwright.config.ts            # EXISTING — env fallbacks added only
 ├── package.json                    # EXISTING — scripts added only
-├── Jenkinsfile                     # EXISTING — untouched
+├── Jenkinsfile                     # EXISTING — untouched (CI pipeline; see "Why not just Jenkins?")
 │
 ├── allure-results/                 # produced by allure-playwright
 ├── allure-report/                  # produced by allure:generate
@@ -689,6 +714,7 @@ SauceDemoPWFrameworkJun26/
 | `POST` | `/api/runs` | Start an execution |
 | `POST` | `/api/runs/:id/rerun-failed` | Rerun only that run's failed tests |
 | `POST` | `/api/runs/:id/cancel` | Stop a running execution |
+| `GET` | `/api/runs/active` | Executions currently in progress |
 | `GET` | `/api/runs` | Run history with filters |
 | `GET` | `/api/runs/:id` | One run with its stored results |
 | `GET` | `/api/runs/live/:id` | In-memory state of a running execution |
@@ -700,6 +726,7 @@ SauceDemoPWFrameworkJun26/
 | `POST` | `/api/ai/failures/:resultId` | Grounded failure analysis |
 | `POST` | `/api/ai/runs/:id/summary` | AI execution summary |
 | `GET` | `/api/ai/insights` | Computed + AI insight cards |
+| `GET` | `/api/ai/insights/computed` | Computed insight cards only (no AI call) |
 | `GET` | `/api/ai/status` | Provider, model, configured state |
 | `GET` | `/api/allure/status` | Results and report state |
 | `POST` | `/api/allure/generate` | Run `allure:generate` |
@@ -743,18 +770,31 @@ process tree, since npm runs Playwright as a grandchild.
 
 ## Screenshots
 
-Add captures here once the dashboard is running locally.
+### Dashboard — suite cards and health
+![Dashboard](docs/screenshots/dashboard.png)
 
-| View | Placeholder |
-| --- | --- |
-| Dashboard — suite cards and health | `docs/screenshots/dashboard.png` |
-| Live execution — progress and test stream | `docs/screenshots/live-execution.png` |
-| Execution result — counters and actions | `docs/screenshots/run-result.png` |
-| Failures — intelligence grouping | `docs/screenshots/failures.png` |
-| AI failure analysis — evidence vs. hypothesis | `docs/screenshots/ai-analysis.png` |
-| Trends — pass rate and flaky candidates | `docs/screenshots/trends.png` |
-| Allure report — handoff | `docs/screenshots/allure.png` |
-| Dark mode | `docs/screenshots/dark-mode.png` |
+### Live execution — progress and per-test stream
+![Live execution](docs/screenshots/live-execution.png)
+
+### Failures — grouped by error signature, new vs. recurring
+![Failures](docs/screenshots/failures.png)
+
+### AI failure analysis — evidence vs. hypothesis, with grounding check
+![AI failure analysis](docs/screenshots/ai-analysis.png)
+
+### Trends — pass rate and potentially flaky tests
+![Trends](docs/screenshots/trends.png)
+
+<!--
+Optional extra captures, if you add them:
+![Execution result](docs/screenshots/run-result.png)
+![Allure handoff](docs/screenshots/allure.png)
+![Dark mode](docs/screenshots/dark-mode.png)
+-->
+
+> Trends and flaky detection need run history. To capture them before you have
+> real history, use **Settings → Load demo data** — those screens will show the
+> **Demo Data** badge.
 
 ---
 
