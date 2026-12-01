@@ -767,24 +767,6 @@ Press **Stop execution** on the run page. On Windows this kills the whole
 process tree, since npm runs Playwright as a grandchild.
 
 ---
-
-## Screenshots
-
-### Dashboard — suite cards and health
-![Dashboard](docs/screenshots/dashboard.png)
-
-### Live execution — progress and per-test stream
-![Live execution](docs/screenshots/live-execution.png)
-
-### Failures — grouped by error signature, new vs. recurring
-![Failures](docs/screenshots/failures.png)
-
-### AI failure analysis — evidence vs. hypothesis, with grounding check
-![AI failure analysis](docs/screenshots/ai-analysis.png)
-
-### Trends — pass rate and potentially flaky tests
-![Trends](docs/screenshots/trends.png)
-
 <!--
 Optional extra captures, if you add them:
 ![Execution result](docs/screenshots/run-result.png)
