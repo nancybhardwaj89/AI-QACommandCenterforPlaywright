@@ -2,6 +2,10 @@
 
 **AI-Powered Test Execution & Insights Platform**
 
+**Created by [Nancy Bhardwaj](https://www.linkedin.com/in/YOUR-PROFILE)** · Lead QA Engineer & Test Automation Architect
+
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+
 An internal QA TestOps console that sits **on top of this repository's existing
 Playwright + TypeScript framework**. It does not replace Playwright, it does not
 replace Allure, and it does not introduce a second test framework. It adds the
@@ -36,6 +40,7 @@ Command Center = execution control + test intelligence + AI insights
 - [API reference](#api-reference)
 - [Troubleshooting](#troubleshooting)
 - [Future roadmap](#future-roadmap)
+- [Author & license](#author--license)
 
 ---
 
@@ -820,3 +825,15 @@ Playwright → Allure → Failure Intelligence → LLM Analysis → AI Evaluatio
 - Release risk analysis — a go/no-go signal from trend and failure data
 - Multi-project support — several Playwright repositories in one console
 - Authentication and per-team dashboards
+
+---
+
+## Author & license
+
+Built by **Nancy Bhardwaj** — [LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE) · [GitHub](https://github.com/nancybhardwaj89)
+
+Released under the [MIT License](LICENSE). © 2026 Nancy Bhardwaj.
+
+If you use or build on this project, please credit the original author.
+
+⭐ If this project is useful to you, consider giving it a star.
